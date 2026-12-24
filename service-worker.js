@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cmt-basketball-v6';
+const CACHE_NAME = 'cmt-analytics-test-v7';
 const APP_FILES = ['./index.html','./manifest.json','./app-icon.png','./apple-touch-icon.png','./cmt-logo.png.png'];
 const SDK = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
 const appURL = new URL('./index.html', self.registration.scope).href;
@@ -12,7 +12,7 @@ self.addEventListener('install', event => {
 });
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
-    for (const name of await caches.keys()) if (name.startsWith('cmt-basketball-') && name !== CACHE_NAME) await caches.delete(name);
+    for (const name of await caches.keys()) if (name.startsWith('cmt-analytics-test-') && name !== CACHE_NAME) await caches.delete(name);
     await self.clients.claim();
   })());
 });
